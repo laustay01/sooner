@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyeriRide - Reliable Transportation in Nyeri County</title>
+    <style>
+        :root {
+            --primary: #2E8B57; /* Nyeri green theme */
+            --secondary: #FFD700; /* Accent gold */
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .logo span {
+            color: var(--secondary);
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('nyeri-town.jpg');
+            background-size: cover;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        .booking-form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+        .fare-display {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .popular-routes {
+            padding: 30px 15px;
+            text-align: center;
+            background-color: #f8f9fa;
+        }
+        .route-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .route-btn {
+            background-color: white;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Nyeri<span>Ride</span></div>
+        <div class="nav">
+            <a href="#">Drive</a>
+            <a href="#">Ride</a>
+            <a href="#">Pricing</a>
+            <a href="#">Login</a>
+            <a href="#" style="background-color: var(--secondary); color: #000; padding: 8px 15px; border-radius: 4px;">Sign Up</a>
+        </div>
+    </div>
+
+    <div class="hero">
+        <h1>Moving Nyeri, One Ride at a Time</h1>
+        <p>Affordable, reliable transportation across Nyeri County</p>
+        
+        <div class="booking-form">
+            <div class="form-group">
+                <input type="text" placeholder="Current location (e.g. Nyeri Town)" id="pickup">
+            </div>
+            <div class="form-group">
+                <input type="text" placeholder="Destination (e.g. Karatina)" id="destination">
+            </div>
+            <div class="form-group">
+                <select id="ride-type">
+                    <option value="">Select vehicle type</option>
+                    <option value="boda">Boda (KSH 150/km)</option>
+                    <option value="tuktuk">TukTuk (KSH 180/km)</option>
+                    <option value="sedan">Sedan (KSH 200/km)</option>
+                    <option value="suv">SUV (KSH 250/km)</option>
+                </select>
+            </div>
+            <div id="fare-estimate" class="fare-display">
+                Select vehicle type to see fare estimate
+            </div>
+            <button id="request-ride">Request NyeriRide</button>
+        </div>
+    </div>
+
+    <div class="popular-routes">
+        <h2>Popular Routes in Nyeri</h2>
+        <p>Tap to quickly set your route</p>
+        
+        <div class="route-buttons">
+            <button class="route-btn" data-from="Nyeri Town" data-to="Karatina">Nyeri → Karatina</button>
+            <button class="route-btn" data-from="Nyeri Town" data-to="Othaya">Nyeri → Othaya</button>
+            <button class="route-btn" data-from="Nyeri Town" data-to="Nanyuki">Nyeri → Nanyuki</button>
+            <button class="route-btn" data-from="Nyeri Town" data-to="Mathira">Nyeri → Mathira</button>
+            <button class="route-btn" data-from="Nyeri Town" data-to="Chaka">Nyeri → Chaka</button>
+            <button class="route-btn" data-from="Nyeri Town" data-to="Mweiga">Nyeri → Mweiga</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2023 NyeriRide Technologies | Operating throughout Nyeri County</p>
+        <p>Contact: 0712 345678 | support@nyeriride.co.ke</p>
+    </div>
+
+    <script>
+        // Pricing configuration for Nyeri
+        const nyeriPricing = {
+            boda: {
+                base: 50,
+                perKm: 150,
+                perMin: 3,
+                minFare: 100
+            },
+            tuktuk: {
+                base: 80,
+                perKm: 180,
+                perMin: 5,
+                minFare: 150
+            },
+            sedan: {
+                base: 100,
+                perKm: 200,
+                perMin: 7,
+                minFare: 200
+            },
+            suv: {
+                base: 150,
+                perKm: 250,
+                perMin: 10,
+                minFare: 300
+            }
+        };
+
+        // Vehicle display names
+        const vehicleNames = {
+            boda: "Boda Boda",
+            tuktuk: "TukTuk",
+            sedan: "Sedan Car",
+            suv: "SUV"
+        };
+
+        // Update fare estimate
+        document.getElementById('ride-type').addEventListener('change', function() {
+            const rideType = this.value;
+            if (!rideType) return;
+            
+            // Sample calculation for 1km, 5min ride
+            const fare = calculateFare(1, 5, rideType);
+            document.getElementById('fare-estimate').innerHTML = `
+                <strong>${vehicleNames[rideType]}:</strong> ~KSH ${fare} for 1km<br>
+                <small>Base: KSH ${nyeriPricing[rideType].base} + KSH ${nyeriPricing[rideType].perKm}/km</small>
+            `;
+        });
+
+        // Route buttons functionality
+        document.querySelectorAll('.route-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.getElementById('pickup').value = this.dataset.from;
+                document.getElementById('destination').value = this.dataset.to;
+            });
+        });
+
+        // Fare calculation function
+        function calculateFare(distanceKm, durationMin, rideType) {
+            const pricing = nyeriPricing[rideType] || nyeriPricing.sedan;
+            const fare = pricing.base + (distanceKm * pricing.perKm) + (durationMin * pricing.perMin);
+            return Math.max(fare, pricing.minFare);
+        }
+
+        // Request ride button
+        document.getElementById('request-ride').addEventListener('click', function() {
+            const pickup = document.getElementById('pickup').value;
+            const destination = document.getElementById('destination').value;
+            const rideType = document.getElementById('ride-type').value;
+            
+            if (!pickup || !destination || !rideType) {
+                alert('Tafadhali jaza sehemu yako ya kuokota, mahali unakoenda na aina ya gari');
+                return;
+            }
+            
+            alert(`Umeomba gari kutoka ${pickup} kwenda ${destination} (${vehicleNames[rideType]}). Tunatafuta dereva wa karibu...`);
+            
+            // Simulate finding a driver
+            setTimeout(() => {
+                const drivers = ["Kamau", "Wanjiru", "Maina", "Nyokabi"];
+                const vehicles = ["Bajaj Boxer", "TukTuk", "Toyota Fielder", "Toyota Prado"];
+                const plates = ["KBR 123A", "KNY 456B", "KNH 789C", "KNY 101D"];
+                
+                const randomDriver = Math.floor(Math.random() * drivers.length);
+                alert(`Dereva ametambuliwa! ${drivers[randomDriver]} (${vehicles[randomDriver]} ${plates[randomDriver]}) atafika kwa dakika 5.`);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

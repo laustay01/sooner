@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyeriRide - Login</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        .login-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+        }
+        
+        .logo {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        .login-btn {
+            background-color: #3fc060;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .signup-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .signup-link a {
+            color: #3fc060;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            margin-top: 5px;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container" id="loginPage">
+        <div class="logo">NyeriRide</div>
+        
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email">
+            <div class="error-message" id="emailError">Please enter a valid email</div>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password">
+            <div class="error-message" id="passwordError">Password must be at least 6 characters</div>
+        </div>
+        
+        <button class="login-btn" id="loginButton">Log In</button>
+        
+        <div class="signup-link">
+            Don't have an account? <a href="#" id="showSignup">Sign up</a>
+        </div>
+    </div>
+    
+    <div class="login-container" id="signupPage" style="display: none;">
+        <div class="logo">Create Account</div>
+        
+        <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter your full name">
+            <div class="error-message" id="nameError">Please enter your name</div>
+        </div>
+        
+        <div class="form-group">
+            <label for="signupEmail">Email</label>
+            <input type="email" id="signupEmail" placeholder="Enter your email">
+            <div class="error-message" id="signupEmailError">Please enter a valid email</div>
+        </div>
+        
+        <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" placeholder="Create a password (min 6 chars)">
+            <div class="error-message" id="signupPasswordError">Password must be at least 6 characters</div>
+        </div>
+        
+        <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm your password">
+            <div class="error-message" id="confirmPasswordError">Passwords don't match</div>
+        </div>
+        
+        <button class="login-btn" id="signupButton">Sign Up</button>
+        
+        <div class="signup-link">
+            Already have an account? <a href="#" id="showLogin">Log in</a>
+        </div>
+    </div>
+
+    <!-- Ride Booking Page (hidden initially) -->
+    <div id="rideBookingPage" style="display: none;">
+        <!-- The entire ride booking page from the previous example goes here -->
+        <!-- I'm including a simplified version for brevity -->
+        <header>
+            <div class="container header-content">
+                <div class="logo">NyeriRide</div>
+                <div class="auth-buttons">
+                    <button class="login-btn" id="logoutBtn">Log Out</button>
+                </div>
+            </div>
+        </header>
+        
+        <div class="hero">
+            <h1>Ride Around Nyeri Town</h1>
+            <p>Safe, reliable rides at affordable prices</p>
+        </div>
+        
+        <div class="container">
+            <div class="ride-form">
+                <h2>Book Your Ride</h2>
+                <div class="form-group">
+                    <label for="pickup">Pickup Location</label>
+                    <select id="pickup">
+                        <option value="">Select pickup location</option>
+                        <option value="nyeri-town-center">Nyeri Town Center</option>
+                        <option value="kamakwa">Kamakwa</option>
+                        <option value="ruringu">Ruringu</option>
+                        <option value="nyeri-hill">Nyeri Hill</option>
+                        <option value="kiganjo">Kiganjo</option>
+                        <option value="mweiga">Mweiga</option>
+                        <option value="karatina">Karatina</option>
+                        <option value="chaka">Chaka</option>
+                        <option value="mathari">Mathari</option>
+                        <option value="nyeri-gk-prison">Nyeri GK Prison</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="destination">Destination</label>
+                    <select id="destination">
+                        <option value="">Select destination</option>
+                        <option value="nyeri-town-center">Nyeri Town Center</option>
+                        <option value="kamakwa">Kamakwa</option>
+                        <option value="ruringu">Ruringu</option>
+                        <option value="nyeri-hill">Nyeri Hill</option>
+                        <option value="kiganjo">Kiganjo</option>
+                        <option value="mweiga">Mweiga</option>
+                        <option value="karatina">Karatina</option>
+                        <option value="chaka">Chaka</option>
+                        <option value="mathari">Mathari</option>
+                        <option value="nyeri-gk-prison">Nyeri GK Prison</option>
+                    </select>
+                </div>
+                
+                <button class="request-btn" id="requestRide">Request Ride</button>
+                
+                <div class="price-display" id="priceDisplay">
+                    Estimated price: <span id="estimatedPrice">Ksh 0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const loginPage = document.getElementById('loginPage');
+        const signupPage = document.getElementById('signupPage');
+        const rideBookingPage = document.getElementById('rideBookingPage');
+        const showSignup = document.getElementById('showSignup');
+        const showLogin = document.getElementById('showLogin');
+        const loginButton = document.getElementById('loginButton');
+        const signupButton = document.getElementById('signupButton');
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        // Show signup page
+        showSignup.addEventListener('click', function(e) {
+            e.preventDefault();
+            loginPage.style.display = 'none';
+            signupPage.style.display = 'block';
+        });
+        
+        // Show login page
+        showLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            signupPage.style.display = 'none';
+            loginPage.style.display = 'block';
+        });
+        
+        // Login function
+        loginButton.addEventListener('click', function() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                alert('Please enter both email and password');
+                return;
+            }
+            
+            // In a real app, you would validate with server here
+            // For demo, we'll just check for any password
+            loginPage.style.display = 'none';
+            signupPage.style.display = 'none';
+            rideBookingPage.style.display = 'block';
+        });
+        
+        // Signup function
+        signupButton.addEventListener('click', function() {
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Simple validation
+            if (!name || !email || !password || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters');
+                return;
+            }
+            
+            // In a real app, you would send to server here
+            // For demo, we'll just proceed to booking page
+            loginPage.style.display = 'none';
+            signupPage.style.display = 'none';
+            rideBookingPage.style.display = 'block';
+        });
+        
+        // Logout function
+        logoutBtn.addEventListener('click', function() {
+            rideBookingPage.style.display = 'none';
+            loginPage.style.display = 'block';
+        });
+        
+        // The rest of your ride booking functionality from the previous example would go here
+        // Including the distance matrix, pricing calculation, etc.
+    </script>
+</body>
+</html>
